@@ -64,5 +64,6 @@ Each file is self-contained.
   packages). Delete a plan's workspace once its final review is clean.
 - Upstream sources are cloned to `/tmp/compose_skill_check` when needed.
   Re-clone rather than assuming the clone survived from an earlier session.
-- Files under `docs/superpowers/` are dated records of past decisions. Leave
-  them as written; record a changed decision in a new spec.
+- `docs/superpowers/` (specs and plans) is git-ignored: dated, local-only
+  records of past decisions, absent from a fresh clone. Leave existing files as
+  written; record a changed decision in a new spec.

@@ -23,7 +23,7 @@ Closes #
 ---
 
 ## 📚 Spec and Plan (optional)
-<!-- Paths under docs/superpowers/specs/ and docs/superpowers/plans/ -->
+<!-- Spec and plan file names under docs/superpowers/ (local only, not in the repo). -->
 - Spec:
 - Plan:
 

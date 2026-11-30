@@ -9,8 +9,7 @@ acceptance checks.
   explaining the project.
 - **`start-orchestration-session`** — runs one approved spec through the
   multi-agent pipeline: plan, plan review, parallel per-file authoring,
-  per-file review, integration, final review. Design of record:
-  `docs/superpowers/specs/2026-08-05-orchestration-session-pipeline-design.md`.
+  per-file review, integration, final review.
 
 Automation begins after the spec is approved. Step 1 below comes first on both
 routes, because scope and stance decided by the user are what every later
@@ -20,9 +19,9 @@ review checks against.
 
 1. **`superpowers:brainstorming`** — settle scope, stance, and the reference
    split with the user before writing anything.
-2. **Spec** → `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed.
+2. **Spec** → `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, saved locally.
 3. **`superpowers:writing-plans`** — plan →
-   `docs/superpowers/plans/YYYY-MM-DD-<topic>.md`, committed. One task per
+   `docs/superpowers/plans/YYYY-MM-DD-<topic>.md`, saved locally. One task per
    file, each ending in acceptance checks and a commit.
 4. **Execute.** Two routes have been used:
    - one subagent for the whole plan (fast), or

@@ -30,7 +30,7 @@ corrections to upstream that must not regress. This skill does not restate them 
 ls -1 skills/
 git log --oneline -5
 git status --short
-ls -1 docs/superpowers/specs/ docs/superpowers/plans/
+ls -1 docs/superpowers/specs/ docs/superpowers/plans/ 2>/dev/null   # git-ignored, local only
 ```
 
 - [ ] **2. Check for unfinished work before proposing new work.**

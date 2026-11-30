@@ -10,7 +10,9 @@ authoring workflow: plan → plan review → G1 → `SKILL.md` → reference fil
 parallel → per-file review → integration → final review → G2 → PR.
 
 Design of record: `docs/superpowers/specs/2026-08-05-orchestration-session-pipeline-design.md`.
-Where this document and that spec disagree, the spec wins.
+Where this document and that spec disagree, the spec wins. `docs/superpowers/` is
+git-ignored and local to the maintainer's clone; if the spec is not there, this
+document is the reference.
 
 ## When not to use this
 
@@ -279,23 +281,24 @@ orca orchestration gate-create --task <plan_task_id> \
 orca orchestration check --wait --types decision_gate,question --timeout-ms 900000 --json
 ```
 
-- `proceed` → **commit the plan document first**, then section 4
+- `proceed` → **confirm the plan file is saved**, then section 4
 - `revise` → relay the human's points to W1, then re-run W2 from the top
 - `stop` → leave the Run in place and tell the human how to resume
 
-W1 writes the plan and names it in `--files-modified`; no worker commits it. The
-coordinator does, on `proceed`:
+W1 writes the plan and names it in `--files-modified`. Nobody commits it:
+`docs/superpowers/` is git-ignored, so the plan stays a local working record and
+never reaches the pull request. On `proceed`, the coordinator confirms the file
+exists:
 
 ```bash
-git add docs/superpowers/plans/YYYY-MM-DD-<skill>-skill.md
-git commit -m "docs: plan for the <skill> skill"
+test -f docs/superpowers/plans/YYYY-MM-DD-<skill>-skill.md && echo PLAN SAVED
 ```
 
-`docs/claude/new-skill-workflow.md` requires a committed plan. Left uncommitted it would surface as a
-dirty tree in the G2 report and stay out of the pull request. In `auto` mode the
-gate is skipped but this commit is not — make it as soon as W2 returns `PASS`,
-before any worktree is cut, so every child branches from a tree with the plan in
-it.
+Child worktrees do not contain the plan, because git-ignored files are not
+checked out. Every brief therefore passes the plan as an absolute path into the
+coordinator's worktree (the `Plan: <absolute path>` lines below). In `auto` mode
+the gate is skipped but this check is not — run it as soon as W2 returns
+`PASS`, before any worktree is cut.
 
 A timeout is not a failure. The human has not looked yet. Keep waiting; do not
 kill workers.

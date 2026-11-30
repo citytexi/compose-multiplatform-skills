@@ -9,3 +9,6 @@ __pycache__/
 
 # Claude Code local settings (machine-specific paths)
 .claude/settings.local.json
+
+# Specs and plans: local-only working records, kept out of the public repo
+docs/superpowers/
