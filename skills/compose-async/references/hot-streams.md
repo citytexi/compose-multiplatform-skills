@@ -31,8 +31,8 @@ class ProductViewModel : ViewModel() {
 - **Broadcasting to multiple collectors** (analytics, logging) → `SharedFlow` with appropriate replay
 - **Hot data streams** (search results reacting to query) → cold `Flow` converted via `stateIn` — see [statein-sharein.md](statein-sharein.md)
 
-## Common Mistakes
+## Common mistakes
 
-- StateFlow for one-off events → shows twice on config change (new collector gets latest)
+- StateFlow for one-off events → shows twice on config change (new collector gets latest); use `Channel(BUFFERED)`
 - `SharedFlow(replay=0)` for mandatory effects → lost when UI detached
 - `Channel()` default (RENDEZVOUS) → suspends sender if no receiver; use `Channel.BUFFERED`

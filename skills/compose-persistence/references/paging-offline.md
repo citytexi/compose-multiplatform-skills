@@ -258,3 +258,9 @@ in `commonMain` — that belongs to compose-networking. The upstream source
 catches Retrofit's `HttpException` here, an import this library has
 nowhere: Retrofit is excluded by stance, and `ItemApi` wraps Ktor, never
 Retrofit.
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| `db.withTransaction { }`, `System.currentTimeMillis()`, `TimeUnit`, or `HttpException` in a `commonMain` `RemoteMediator` | Connection-level transactions, a multiplatform clock and `Duration`, and the `NetworkResult` shape from the compose-networking skill | All JVM/Android-only. |

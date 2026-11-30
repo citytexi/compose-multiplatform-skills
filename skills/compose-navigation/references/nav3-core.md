@@ -284,3 +284,9 @@ while (backStack.size > 1) backStack.removeLast()             // pop to root
 ```
 
 Multi-tab back stacks need a different structure, one stack per tab — see [tabs-flows.md](tabs-flows.md).
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| String routes | `@Serializable` key types implementing `NavKey` | `NavBackStack<NavKey>` holds serializable `NavKey` keys, and a sealed hierarchy keeps `when` exhaustive and polymorphic registration mechanical |

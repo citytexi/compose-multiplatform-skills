@@ -256,3 +256,10 @@ dependency forces a newer version of a mirrored library than the anchor
 pins, that is not a bump — it's a conflict, and pinning the forced version
 back down is the subject of the next file, not this one.
 → diagnosing and pinning back a forced upgrade: [conflicts.md](conflicts.md)
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| Two catalog entries whose versions came from different Compose Multiplatform releases | Re-read the current anchor's Dependencies section in full and move every mirrored version to match it | The project now runs a combination JetBrains never built, and the incompatibility surfaces at build or runtime instead of in a release note |
+| A pre-release version "cleaned up" to its stable spelling | Keep the exact pre-release build the anchor's Dependencies section names | The anchor was stabilized against that exact pre-release build; the tidier stable version was never tested with the rest of the set |

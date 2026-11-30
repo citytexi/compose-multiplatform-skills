@@ -8,7 +8,7 @@ Official docs: https://ktor.io/docs/client-bearer-auth.html , https://ktor.io/do
 
 Use Ktor's `Auth` plugin with `bearer` for token management. The plugin loads cached tokens, attaches them to requests, and refreshes on 401 automatically.
 
-`createAuthenticatedClient` below takes the app's single client — `createHttpClient(engine, baseUrl)` from [client-setup.md](client-setup.md), which already installs `ContentNegotiation`, `HttpTimeout`, `Logging` (with `sanitizeHeader`), `defaultRequest`, and `expectSuccess = false` — and derives a second handle from it via Ktor's `HttpClient.config {}`, which copies the receiver's existing configuration and layers on whatever the block installs. This function only adds the `Auth` plugin; it does not build a second, independently-configured client, so the ONE-client HARD-GATE still holds — there is one underlying engine and one base configuration, `Auth` is just an additional plugin on top of it.
+`createAuthenticatedClient` below takes the app's single client — `createHttpClient(engine, baseUrl)` from [client-setup.md](client-setup.md), which already installs `ContentNegotiation`, `HttpTimeout`, `Logging` (with `sanitizeHeader`), `defaultRequest`, and `expectSuccess = false` — and derives a second handle from it via Ktor's `HttpClient.config {}`, which copies the receiver's existing configuration and layers on whatever the block installs. This function only adds the `Auth` plugin; it does not build a second, independently-configured client, so non-negotiable 1 (one client) still holds — there is one underlying engine and one base configuration, `Auth` is just an additional plugin on top of it.
 
 ```kotlin
 fun createAuthenticatedClient(
@@ -69,7 +69,7 @@ fun createAuthenticatedClient(
 
 Some teams prefer a dedicated `HttpClient` for the refresh call — one with no `Auth` plugin installed — to guarantee the refresh request cannot trigger another auth cycle. `markAsRefreshTokenRequest()` is the default and achieves the same goal with less ceremony; treat this as an alternative only for teams that want explicit separation.
 
-Build that refresh client once — the same way as every other client in this skill, via `createHttpClient(engine, baseUrl)` from [client-setup.md](client-setup.md), just without installing `Auth` on top — and inject it as a long-lived singleton. Constructing an engine-less `HttpClient { }` inside the refresh function itself would violate the "never construct one per request or per repository" HARD-GATE just as much as a per-request authenticated client would, even though it has no `Auth` plugin, and it would also skip the shared `ContentNegotiation`/`HttpTimeout`/`Logging` configuration by using Ktor's engine-autodiscovery constructor instead of an injected engine.
+Build that refresh client once — the same way as every other client in this skill, via `createHttpClient(engine, baseUrl)` from [client-setup.md](client-setup.md), just without installing `Auth` on top — and inject it as a long-lived singleton. Constructing an engine-less `HttpClient { }` inside the refresh function itself would violate the "never construct one per request or per repository" rule of non-negotiable 1 just as much as a per-request authenticated client would, even though it has no `Auth` plugin, and it would also skip the shared `ContentNegotiation`/`HttpTimeout`/`Logging` configuration by using Ktor's engine-autodiscovery constructor instead of an injected engine.
 
 ```kotlin
 private suspend fun refreshBearerToken(
@@ -204,3 +204,9 @@ client.sse("https://api.example.com/events") {
 | Use case | Live feeds, notifications, progress, streaming AI | Chat, gaming, real-time collaboration |
 
 Prefer SSE for server-push scenarios. Use WebSockets when the client also needs to send frequent messages.
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| Refresh call made by the same authenticated client | `markAsRefreshTokenRequest()` inside the refresh request's builder lambda, or an isolated refresh client | The `Auth` plugin intercepts the refresh request, causing an infinite refresh loop |

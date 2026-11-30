@@ -237,6 +237,15 @@ version — do not cite that page for the web story, and re-verify the
 
 Until this project's minimum DataStore version moves off `1.2.1`, a web target has Room but no working key-value store on stable DataStore. Put settings access behind an `expect`/`actual` interface and give the `wasmJsMain` / `jsMain` actual its own storage — browser `localStorage` through an interop call, for instance — rather than routing it through `PreferenceDataStoreFactory`.
 
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| A DataStore file path not ending in `.preferences_pb` | End the path in `.preferences_pb` | Preferences DataStore rejects any other extension |
+| `InputStream`, `OutputStream`, or `java.io.File` in a `commonMain` serializer | Typed DataStore in common code goes through okio | All three are JVM-only |
+| `dataStore.data` collected with no `.catch` and no corruption handler | `.catch` plus a corruption handler | An unreadable file throws straight into the collector |
+| `androidx.datastore:datastore-preferences` or `:datastore` in `commonMain` | Depend on `-preferences-core` / `-core` instead | The plain artifacts default to Android's `File`-backed storage path and publish no wasmJs variant |
+
 ## Migrating From SharedPreferences (Android only)
 
 `SharedPreferencesMigration` and the `Context.preferencesDataStore` delegate

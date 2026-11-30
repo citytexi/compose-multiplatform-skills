@@ -92,3 +92,9 @@ catch (e: Exception) { handleError(e) }
 ```
 
 For scope-level handling of independent children, pair `SupervisorJob()` with a `CoroutineExceptionHandler` so one child's failure doesn't cancel its siblings and uncaught exceptions are routed to a single handler instead of crashing the app.
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| Blocking I/O on `Dispatchers.Default` | `Dispatchers.IO` (JVM/Native) or an injected IO dispatcher | `Dispatchers.Default` is for CPU-heavy work (sorting, parsing); network, database, and file I/O belong on an IO dispatcher |

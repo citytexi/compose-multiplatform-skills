@@ -7,6 +7,19 @@ compile-time alternative.**
 
 These principles apply regardless of framework choice.
 
+## Choosing a Framework
+
+Koin is the default. Respect a framework the project already uses; for a new
+graph, pick from this table:
+
+| | Koin (default) | Koin Annotations | Metro |
+|---|---|---|---|
+| Resolution | Runtime DSL | KSP codegen on Koin | Compile-time graph |
+| Error detection | Runtime (`verify()` in tests) | Build-time (`KOIN_CONFIG_CHECK`) | Build-time (compiler plugin) |
+| Setup | Lowest (DSL modules) | + KSP config | Gradle compiler plugin |
+| CMP targets | All (Web experimental) | All | JVM/Android/iOS/JS/Wasm/Native |
+| Reach for it when | Default; broad ecosystem, least ceremony | You want Koin + compile-time checks | Build-time guarantees; Dagger/Anvil migration |
+
 ## Constructor Injection
 
 Always inject dependencies through the constructor. Field injection

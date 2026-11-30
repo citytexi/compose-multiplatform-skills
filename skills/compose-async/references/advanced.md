@@ -115,3 +115,10 @@ implementation("app.cash.turbine:turbine:1.2.0")                         // veri
 ```
 
 For full ViewModel event→state→effect testing, see the compose-architecture skill.
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| `synchronized` in coroutine code | `Mutex.withLock` | `synchronized` blocks the thread, while coroutines are meant to suspend |
+| `callbackFlow` without `awaitClose { }` | Add `awaitClose` cleanup (mandatory) | Omitting `awaitClose` throws `IllegalStateException`; its block is what unregisters the listener |

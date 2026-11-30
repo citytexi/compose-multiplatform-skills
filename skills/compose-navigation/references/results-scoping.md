@@ -307,3 +307,9 @@ doesn't belong there: an expensive-to-recompute `remember`ed side value
 that isn't state a `*Route` reads or a repository would own. If a `*Route`
 already reads it through a ViewModel, keep it there — a second retention
 mechanism for the same value is redundant.
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| Result handed back by navigating to the caller with new arguments | Pick a result channel — event, state, or saved state | Keys are immutable, so returning through one pushes a second copy of the caller onto the stack |

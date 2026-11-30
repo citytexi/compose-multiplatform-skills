@@ -254,3 +254,10 @@ collection of that cached stream: wasted work, not a correctness bug, and
 still a reason to keep every transformation on the repository-facing side
 of `cachedIn`, same as [paging-core.md](paging-core.md) states for the
 entity-to-domain mapping.
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| A pager flow with no `cachedIn(viewModelScope)`, or `.map`/`.filter` after it | `cachedIn` last | It caches only what precedes it, so a later transformation re-runs on every collection |
+| `combine(...)` over `Flow<PagingData>` | Combine the parameters, then `flatMapLatest` | `combine` over two `Flow<PagingData>` throws at runtime |

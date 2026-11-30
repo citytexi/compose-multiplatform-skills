@@ -255,6 +255,14 @@ field's value back to `pagingSourceFactory` next collection instead of a
 fresh one. Keep the field to invalidate it; never let it also be what the
 factory returns.
 
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| `androidx.paging:paging-runtime` (or `-guava`/`-rxjava*`) in `commonMain` | `paging-common` + `paging-compose` + `paging-testing` | Android AAR, no KMP publication |
+| `paging-compose` unresolved on the JVM target | Depend on the base artifact and let the Kotlin Multiplatform plugin pick the variant | It publishes a `desktop` variant, not `jvm` |
+| A `pagingSourceFactory` returning a cached instance | A new `PagingSource` per invocation | Paging recreates the source on every data change, so a reused instance throws |
+
 > Paging's transform surface and the `Flow` a `LazyColumn` collects are
 > covered in [paging-ui.md](paging-ui.md). This file stops at the repository
 > boundary.
