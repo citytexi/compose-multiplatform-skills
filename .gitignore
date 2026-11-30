@@ -1,0 +1,11 @@
+# Subagent-driven-development scratch: ledgers, task briefs, reports, review packages
+.superpowers/
+
+# macOS
+.DS_Store
+
+# Python bytecode
+__pycache__/
+
+# Claude Code local settings (machine-specific paths)
+.claude/settings.local.json

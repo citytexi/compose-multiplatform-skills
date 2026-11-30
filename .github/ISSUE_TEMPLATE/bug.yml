@@ -1,0 +1,55 @@
+name: Bug
+description: Report wrong content in a skill — a sample that does not compile, a wrong API, a stale version, a broken link.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report a defect in an existing skill or in the repository tooling.
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: The skill and file, with a line or section if you can.
+      placeholder: e.g. skills/compose-networking/references/auth.md, "Token refresh"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What is wrong
+      description: One or two sentences describing the defect.
+      placeholder: e.g. The sample catches java.io.IOException in commonMain, which does not exist on iOS.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Compiler output, the official doc or release note that contradicts the skill, or the steps that reproduce the problem.
+      placeholder: |
+        - Official doc:
+        - Compiler / tool output:
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected content
+      description: What the skill should say or show instead.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Fill in what applies.
+      value: |
+        - Agent and version (Claude Code, Codex, …):
+        - Model:
+        - Repository commit or tag:
+        - Kotlin / Compose Multiplatform / library versions:
+        - Targets (android, iosArm64, jvm, wasmJs, …):
+    validations:
+      required: false
