@@ -1,0 +1,52 @@
+name: New Skill
+description: Propose a new skill for a Compose Multiplatform domain not covered yet.
+title: "[New Skill]: "
+labels: ["new-skill"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a new domain skill. Scope, stance, and the reference split are settled in brainstorming before any spec is written; this issue is the starting point for that conversation.
+  - type: input
+    id: name
+    attributes:
+      label: Skill name
+      description: Folder name under skills/, prefixed with compose-.
+      placeholder: e.g. compose-testing
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What the skill covers, and what it explicitly does not.
+      placeholder: |
+        - In scope:
+        - Out of scope:
+    validations:
+      required: true
+  - type: textarea
+    id: stance
+    attributes:
+      label: Proposed stance
+      description: The default the skill commits to, and the libraries it excludes with the reason (e.g. Android-only, JVM-only).
+      placeholder: e.g. kotlin.test + Turbine by default; Robolectric excluded (Android-only).
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Candidate reference files
+      description: The topic files you expect under references/, one per line.
+      placeholder: |
+        - references/<topic>.md:
+        - references/<topic>.md:
+    validations:
+      required: false
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Upstream reference material and official documentation to adapt from.
+    validations:
+      required: false

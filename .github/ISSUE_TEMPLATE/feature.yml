@@ -1,0 +1,38 @@
+name: Feature
+description: Improve an existing skill — a new reference file, a new rule, deeper coverage of a topic.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose an improvement to a skill that already exists. For a new domain, use the New Skill template instead.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: The existing skill this changes.
+      placeholder: e.g. compose-persistence
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What to add or change
+      description: The rule, reference, or coverage you want, and the problem it solves for someone using the skill.
+    validations:
+      required: true
+  - type: textarea
+    id: stance
+    attributes:
+      label: Stance check
+      description: Does this fit the skill's stance in docs/claude/stances.md? If it changes the stance, say so and why.
+    validations:
+      required: false
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Official docs, release notes, or other references.
+    validations:
+      required: false

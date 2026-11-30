@@ -1,0 +1,35 @@
+name: Docs
+description: Documentation outside the skills — README, CLAUDE.md, docs/claude/, specs, plans, session skills.
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Documentation work outside skills/. A wrong statement inside a skill is a Bug.
+  - type: dropdown
+    id: doc-type
+    attributes:
+      label: Kind of change
+      options:
+        - New document
+        - Update existing document
+        - Remove document
+        - Typo or wording fix
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What to document
+      description: The file and the content to add or change.
+      placeholder: e.g. docs/claude/upstream-corrections.md — add the Room 3 target list to the persistence correction.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What this helps a contributor or an agent do.
+    validations:
+      required: false
