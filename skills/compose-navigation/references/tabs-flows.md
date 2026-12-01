@@ -289,3 +289,9 @@ Setting `topLevelRoute` switches the bottom bar to the right tab; this
 file's `## Per-Tab Back Stacks` `stacksInUse` then flattens that tab's
 freshly-replaced stack with the start tab beneath it, so Back unwinds the
 deep link before falling back to the start tab like any other navigation.
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| Tab switch rebuilds that tab's stack | One `NavBackStack` per top-level route | Root swap silently deletes a tab's history on every switch |

@@ -154,3 +154,9 @@ val created: ArticleDto = client.post(Articles()) {
 }.body()
 client.delete(Articles.ById(id = 42))
 ```
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| Mapping or parsing inside the API service | Service returns DTOs; the repository maps | Mixes concerns, harder to test |

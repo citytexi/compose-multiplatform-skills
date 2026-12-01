@@ -307,3 +307,9 @@ retained scope only once a concrete platform trigger needs to navigate from
 outside composition (a push notification, a platform deep-link listener) —
 and verify whatever scope mechanism resolves that against the CMP artifact
 you pin, the same way this reference had to for the DSLs above.
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| App module enumerates every `entry<...>` | Feature-contributed entry builders | The app module then depends on every feature's implementation, so no feature builds, tests, or compiles in isolation |

@@ -271,3 +271,9 @@ introduced — see [tabs-flows.md](tabs-flows.md). Which module owns each
 platform's entry-point plumbing, and where `parseDeepLink` lives in a
 multi-module build, is covered in
 [di-modularization.md](di-modularization.md).
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| Deep link pushes a single destination | Build the whole synthetic back stack so Up works | A stack with only the deep-linked screen exits the app on the first Back press |

@@ -212,7 +212,7 @@ class KoinModuleCheck : KoinTest {
 // commonTest.dependencies { implementation("io.insert-koin:koin-test:4.2.2") } // verify latest: https://repo1.maven.org/maven2/io/insert-koin/koin-test/maven-metadata.xml
 ```
 
-## Anti-Patterns
+## Common mistakes
 
 | Anti-pattern | Why it is harmful | Better approach |
 |---|---|---|

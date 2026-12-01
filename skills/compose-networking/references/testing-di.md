@@ -130,7 +130,7 @@ val networkModule = module {
 
 Full Koin module organization — grouping modules by feature, wiring `expect`/`actual` platform modules for the engine, and scoping instances to a screen or session — is covered by the compose-di skill; nothing beyond the singletons above belongs in this file.
 
-## Anti-Patterns
+## Common mistakes
 
 | Anti-pattern | Why it hurts | Better replacement |
 |---|---|---|
@@ -141,3 +141,4 @@ Full Koin module organization — grouping modules by feature, wiring `expect`/`
 | Parsing/mapping inside the API service | Mixes concerns, harder to test | API service returns DTOs; repository maps to domain |
 | Creating a new `HttpClient` per test | Tests miss plugin-config mismatches | Use the same `createHttpClient` factory with `MockEngine` |
 | No compression | Wastes bandwidth on text-heavy APIs | `install(ContentEncoding) { gzip() }` |
+| Tests hitting the live network | Tests stop being deterministic | `MockEngine` through the shared client factory |

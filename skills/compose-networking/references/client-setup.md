@@ -99,3 +99,11 @@ One `HttpClient` per app, created once and injected — never per request or per
 ## expectSuccess
 
 This skill sets `expectSuccess = false` on the shared client so `safeRequest` inspects `response.status` and returns a typed `NetworkResult`. Never mix `expectSuccess = true` with manual status inspection in the same call — that's the banned pattern, not per-request overrides in general. A specific request may still opt into `expectSuccess = true` on top of the shared default when the caller classifies the resulting exception instead of inspecting status — see `safeCall` and the API service in [data-layer.md](data-layer.md) and [error-handling.md](error-handling.md). Plugin install order lives in [error-handling.md](error-handling.md).
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| Missing `ignoreUnknownKeys = true` | Add it to the client's `Json` | A new server field must not crash the client |
+| Base URL hardcoded at call sites | `defaultRequest { url(baseUrl) }`, base URL injected | Can't switch environments (dev/staging/prod) |
+| No timeouts configured | `install(HttpTimeout)` with connect/request/socket values | Requests hang indefinitely on bad networks |

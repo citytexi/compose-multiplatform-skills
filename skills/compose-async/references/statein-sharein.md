@@ -16,3 +16,9 @@ val products: StateFlow<List<Product>> = repository.observeProducts()
 | `Eagerly` | Immediately | Never (scope cancel) | Data needed before first collector |
 
 The `5_000` ms grace window survives configuration changes and brief unsubscription (Android rotation, screen-off) without restarting the upstream flow. For hot data feeding a screen, prefer `WhileSubscribed`; reserve `Eagerly`/`Lazily` for the specific cases above.
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| `SharingStarted.Eagerly`/`Lazily` where UI state belongs | `WhileSubscribed(5_000)` | `Eagerly`/`Lazily` never stop until the scope is cancelled; `WhileSubscribed(5_000)` stops 5 s after the last collector yet keeps the upstream alive across configuration changes |

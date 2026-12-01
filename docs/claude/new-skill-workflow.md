@@ -48,11 +48,37 @@ skill, because the upstream code has defects (see `upstream-corrections.md`).
 
 The deliverable is Markdown, so a task's "tests" split in two.
 
-**Structure is judged by `scripts/check_skill.py`**: frontmatter `name` against
-the directory, the `Use when` description prefix, the four required markers
-occurring exactly once each, no Quick Routing, every relative link resolving
-inside the same skill, no placeholders, and repo-level consistency with the
-README Skills table and the `start-default-session` Coverage table.
+**Structure is judged by `scripts/check_skill.py`**, 17 checks per skill, in
+this order:
+
+1. frontmatter `name` equals the directory;
+2. the description starts with `Use when`;
+3. the five required markers (`<non-negotiables>`, `</non-negotiables>`,
+   `## Checklist`, `## Core Rules`, `## Red Flags`) occur exactly once each,
+   and the replaced markers (`<HARD-GATE>`, `</HARD-GATE>`, `Red Flags — STOP`)
+   not at all;
+4. no Quick Routing;
+5. every relative link resolves inside the same skill;
+6. no placeholders;
+7. the router is at most 10240 bytes;
+8. every `references/*.md` file is reachable from a `→ When` pointer;
+9. every reference link (`references/` or `./references/`) sits on a `→ When`
+   line;
+10. the Red Flags section has the `| Smell | Do instead | Why |` header;
+11. no all-caps emphasis words outside code, except `ALLOWED_CAPS`;
+12. no links inside `<non-negotiables>`;
+13. no prose line wider than 100 characters;
+14. no Core Rule body longer than 3 lines;
+15. the Checklist contains the fixed read-the-reference sentence exactly once;
+16. no non-negotiable starts with `Never`, `Do not`, `Don't` or `Avoid`, with
+    or without leading emphasis, after a `-`, `*` or `+` bullet;
+17. every `Non-negotiable N.` cell in the Red Flags table names an existing
+    gate (1 ≤ N ≤ the number of non-negotiables), and a Why cell that names a
+    non-negotiable in any other form fails rather than being skipped.
+
+With `--all` it also checks repo-level consistency with the README Skills table
+and the `start-default-session` Coverage table. The script's unit tests run
+with `python3 -m unittest tests.test_check_skill`.
 
 ```bash
 python3 scripts/check_skill.py <skill-name>   # one skill
@@ -60,7 +86,7 @@ python3 scripts/check_skill.py --all          # every skill plus repo consistenc
 ```
 
 Two of those checks cannot be inline greps. A single
-`grep -c 'HARD-GATE\|## Checklist\|Red Flags — STOP'` counts lines matching any
+`grep -c 'non-negotiables>\|## Checklist\|## Red Flags'` counts lines matching any
 of the three and cannot tell "one of each" from "three of one". Link resolution
 as a grep needs each skill's filenames listed by hand, which goes stale when a
 reference is added.
@@ -74,7 +100,7 @@ head -1 <file>                                   # exact H1
 grep -ic '<banned term>' <file>                  # expect 0  (e.g. mvvm, hilt)
 grep -oE '\]\([^)]+\.md[^)#]*' <file> | sed -E 's/\]\(//' \
   | grep -vE '^(<in-skill files>)\.md' || echo "ALL LINKS IN-SKILL"
-grep -c '<required marker>' SKILL.md             # HARD-GATE / Checklist / Red Flags = 1
+grep -c '<required marker>' SKILL.md             # <non-negotiables> / Checklist / Red Flags = 1
 grep -c 'Quick Routing' SKILL.md                 # expect 0
 ```
 

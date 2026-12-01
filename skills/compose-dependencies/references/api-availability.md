@@ -158,3 +158,9 @@ In recommendation order, cheapest first:
    Adaptive, WindowManager — has to be re-derived against it, not just the
    one function you needed.
    → re-deriving the set after moving the anchor: [version-lock.md](version-lock.md)
+
+## Common mistakes
+
+| Smell | Do instead | Why |
+|---|---|---|
+| An API assumed present because the Android reference documents it | Map the anchor to its Jetpack Compose base and check the API's "Added in" version before writing the call | The Android API reference documents Jetpack Compose, not Compose Multiplatform, and the two never move at the same speed |
